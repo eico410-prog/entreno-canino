@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adiestramiento Canino 90 Días</title>
+  <meta name="description" content="Plan progresivo de adiestramiento canino de 90 días de fácil a difícil con cronómetro, tandas, montaña con cofre de huesitos e historial de marcas." />
+  <meta name="theme-color" content="#0c141d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Entreno Canino" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configuración de colores y tipografía cálida naranja suave para evitar fatiga visual
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            cocoa: {
+              950: '#160C05',
+              900: '#23140A',
+              800: '#361F10',
+              700: '#4D2C16',
+            },
+            warm: {
+              orange: '#EA580C',
+              amber: '#F59E0B',
+              mint: '#10B981',
+              rose: '#E11D48',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Estilos base cálidos y animaciones suaves para experiencia móvil */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #160c05;
+      color: #29170b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(0.82); opacity: 0.5; }
+      60% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .check-pop {
+      animation: checkPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes chestGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.35)); }
+      50% { filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.75)); }
+    }
+
+    .chest-glow {
+      animation: chestGlow 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:p-4 md:p-6 bg-gradient-to-br from-cocoa-950 via-cocoa-900 to-amber-950">
+
+  <!-- Contenedor principal tipo app móvil con fondo crema cálido -->
+  <div id="app-shell" class="w-full max-w-md min-h-screen sm:min-h-[820px] sm:h-[90vh] sm:max-h-[920px] bg-orange-50/70 sm:rounded-[36px] shadow-2xl sm:ring-1 sm:ring-orange-200/20 flex flex-col overflow-hidden relative">
+
+    <!-- Cabecera naranja cacao suave -->
+    <header class="bg-cocoa-900 text-orange-50 px-4 pt-4 pb-3 shrink-0 border-b border-cocoa-800">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-warm-orange/25 text-orange-300 text-xs font-black">90</span>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">Adiestramiento Canino 90 Días</h1>
+          </div>
+          <p class="text-[11px] text-orange-200/80 font-medium mt-0.5 truncate">
+            Refuerzo positivo · Sesiones de 5–10 min · De fácil a maestro
+          </p>
+        </div>
+
+        <!-- Botón reiniciar progreso -->
+        <button
+          id="btn-open-reset"
+          type="button"
+          class="p-2 rounded-xl bg-cocoa-800 hover:bg-rose-950/80 active:scale-95 text-orange-200 hover:text-rose-200 transition border border-orange-300/15 shrink-0"
+          title="Reiniciar progreso"
+          aria-label="Reiniciar progreso"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Barra de progreso global + contador rápido de huesitos -->
+      <div class="mt-2.5 bg-cocoa-800/90 rounded-2xl p-2.5 border border-orange-300/10">
+        <div class="flex items-center justify-between text-xs mb-1.5 gap-2">
+          <span class="text-orange-100/85 font-medium">Camino a la cima</span>
+          <div class="flex items-center gap-2">
+            <span id="header-bones-badge" class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-extrabold text-[11px]">
+              🦴 0 huesitos
+            </span>
+            <span id="global-progress-text" class="font-bold text-emerald-300">0 / 90 días (0%)</span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-cocoa-950 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-gradient-to-r from-warm-orange via-warm-amber to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Navegación principal de 4 pestañas -->
+      <nav id="main-tabs" class="mt-2.5 grid grid-cols-4 gap-1 bg-cocoa-950/90 p-1 rounded-2xl border border-orange-300/10" aria-label="Secciones principales">
+        <button type="button" data-tab="day" class="tab-btn py-1.5 px-2 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1">
+          <span>Hoy</span>
+        </button>
+        <button type="button" data-tab="mountain" class="tab-btn py-1.5 px-2 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1">
+          <span>Montaña</span>
+        </button>
+        <button type="button" data-tab="records" class="tab-btn py-1.5 px-2 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1">
+          <span>Marcas</span>
+        </button>
+        <button type="button" data-tab="calendar" class="tab-btn py-1.5 px-2 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1">
+          <span>Mapa 90d</span>
+        </button>
+      </nav>
+
+      <!-- Cinta horizontal rápida de los 90 días (visible en modo Hoy) -->
+      <div id="day-strip" class="mt-2.5 flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Selector rápido de días"></div>
+    </header>
+
+    <!-- Área principal scrollable -->
+    <main id="main-content" class="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+      <!-- Renderizado dinámico mediante JavaScript -->
+    </main>
+
+    <!-- Barra inferior de navegación de día -->
+    <footer id="main-footer" class="bg-white/95 border-t border-orange-200/80 px-4 py-2.5 shrink-0 flex items-center justify-between gap-2">
+      <button
+        id="btn-prev-day"
+        type="button"
+        class="px-3 py-2.5 rounded-xl bg-orange-100/80 hover:bg-orange-200/70 disabled:opacity-40 disabled:pointer-events-none active:scale-95 text-xs font-bold text-cocoa-900 transition flex items-center gap-1"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        Anterior
+      </button>
+
+      <div id="footer-day-status" class="text-center">
+        <span class="text-[11px] font-semibold text-stone-500 block">Estado del día</span>
+        <span id="footer-status-badge" class="text-xs font-extrabold text-cocoa-900">Pendiente</span>
+      </div>
+
+      <button
+        id="btn-next-day"
+        type="button"
+        class="px-3 py-2.5 rounded-xl bg-warm-orange hover:bg-orange-700 disabled:opacity-40 disabled:pointer-events-none active:scale-95 text-xs font-bold text-white transition flex items-center gap-1"
+      >
+        Siguiente
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </footer>
+
+    <!-- Modal de confirmación de reinicio (sin usar alert() ni confirm()) -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-cocoa-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-orange-200 space-y-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base font-extrabold text-cocoa-950">¿Reiniciar los 90 días?</h2>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">
+              Se borrarán todos los checks, tandas completadas, huesitos acumulados, marcas y tiempos guardados en este dispositivo.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button id="btn-cancel-reset" type="button" class="px-4 py-2.5 rounded-xl bg-orange-100/70 hover:bg-orange-200/70 text-xs font-bold text-cocoa-900 transition">
+            Cancelar
+          </button>
+          <button id="btn-confirm-reset" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white transition">
+            Sí, reiniciar todo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aviso flotante discreto -->
+    <div id="toast-msg" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-cocoa-900 text-orange-50 text-xs font-semibold shadow-lg border border-orange-300/20">
+      Progreso guardado
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * ADIESTRAMIENTO CANINO 90 DÍAS - LÓGICA, PLAN PROGRESIVO Y PERSISTENCIA
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = 'adiestramiento_canino_90_dias_state_v1';
+
+    // Catálogo de ejercicios progresivos de Fácil (Fase 1) a Maestro (Fase 4)
+    const EXERCISES_DB = {
+      // FASE 1 · BASE FÁCIL (Días 1–20)
+      mirar_nombre: {
+        id: 'mirar_nombre',
+        name: 'Mirar a los ojos / Atención al nombre',
+        shortName: 'Atención al nombre',
+        phase: 1,
+        difficulty: 'Fácil',
+        bonesPerDay: 2,
+        rewardTip: 'Di su nombre una vez con tono alegre; en cuanto haga contacto visual, marca con "bien/click" y dale un premio pequeño.',
+        guide: 'Empieza en casa sin distracciones. Si no mira a la primera, espera un segundo y prueba de nuevo sin repetir el nombre diez veces.',
+      },
+      sentar_basico: {
+        id: 'sentar_basico',
+        name: 'Sentarse básico',
+        shortName: 'Sentarse básico',
+        phase: 1,
+        difficulty: 'Fácil',
+        bonesPerDay: 2,
+        rewardTip: 'Premia justo cuando el trasero toque el suelo y mantén la calma; no empujes la cadera si puedes guiarlo con el premio.',
+        guide: 'Lleva el premio suavemente hacia atrás sobre su nariz para que suba el hocico y baje el trasero de forma natural.',
+      },
+      venir_cerca: {
+        id: 'venir_cerca',
+        name: 'Venir cerca con premio',
+        shortName: 'Venir cerca',
+        phase: 1,
+        difficulty: 'Fácil',
+        bonesPerDay: 2,
+        rewardTip: 'Haz una fiesta suave cuando llegue a tu lado y dale 2–3 premios seguidos; nunca lo llames para regañarlo.',
+        guide: 'Retrocede un par de pasos, llama con voz cercana y recompensa en cuanto llegue hasta ti.',
+      },
+      tocar_mano: {
+        id: 'tocar_mano',
+        name: 'Tocar mano (target)',
+        shortName: 'Tocar mano',
+        phase: 1,
+        difficulty: 'Fácil',
+        bonesPerDay: 2,
+        rewardTip: 'Premia cada toque limpio del hocico en la palma abierta; es un recurso genial para redirigir al perro.',
+        guide: 'Presenta la palma a unos centímetros de su hocico y di "toca". Alterna la mano izquierda y derecha.',
+      },
+      quietud_corta: {
+        id: 'quietud_corta',
+        name: 'Quietud de 5–10 seg.',
+        shortName: 'Quietud 5–10s',
+        phase: 1,
+        difficulty: 'Fácil',
+        bonesPerDay: 2,
+        rewardTip: 'Premia mientras está tranquilo sin moverse del sitio antes de liberar ("libre") para evitar que se levante de golpe.',
+        guide: 'Pide "quieto" o mantén la postura unos segundos con el cronómetro y libera con una palabra clave.',
+      },
+
+      // FASE 2 · CONTROL INTERMEDIO (Días 21–45)
+      tumbarse: {
+        id: 'tumbarse',
+        name: 'Tumbarse',
+        shortName: 'Tumbarse',
+        phase: 2,
+        difficulty: 'Intermedio',
+        bonesPerDay: 3,
+        rewardTip: 'Recompensa en el suelo cuando los codos apoyen bien; si se levanta rápido, premia con calma un par de veces.',
+        guide: 'Desde sentado, baja el premio lentamente hacia el suelo y ligeramente hacia adelante para que se estire y se tumbe.',
+      },
+      quieto_distancia_corta: {
+        id: 'quieto_distancia_corta',
+        name: 'Quedarse quieto con distancia corta',
+        shortName: 'Quieto corta dist.',
+        phase: 2,
+        difficulty: 'Intermedio',
+        bonesPerDay: 3,
+        rewardTip: 'Vuelve junto al perro y premia en el sitio en vez de llamarlo, así aprende que quedarse quieto tiene premio.',
+        guide: 'Da 1–3 pasos atrás o a un lado manteniendo el contacto y la calma; usa el cronómetro para medir segundos.',
+      },
+      dejar_soltar: {
+        id: 'dejar_soltar',
+        name: 'Dejar / Soltar objeto',
+        shortName: 'Dejar / Soltar',
+        phase: 2,
+        difficulty: 'Intermedio',
+        bonesPerDay: 3,
+        rewardTip: 'Intercambia siempre lo que suelta por un premio de más valor; nunca le quites las cosas a la fuerza.',
+        guide: 'Muestra un premio atractivo cerca del hocico o usa un juguete de baja intensidad y premia cuando suelte.',
+      },
+      caminar_junto_corto: {
+        id: 'caminar_junto_corto',
+        name: 'Caminar junto sin tirar tramos cortos',
+        shortName: 'Junto tramos cortos',
+        phase: 2,
+        difficulty: 'Intermedio',
+        bonesPerDay: 3,
+        rewardTip: 'Premia a la altura de tu pierna cuando la correa esté floja; si tira, detente y espera a que afloje.',
+        guide: 'Haz tramos cortos de 5–10 metros en pasillo o calle tranquila premiando la buena posición.',
+      },
+      postura_estimulo_suave: {
+        id: 'postura_estimulo_suave',
+        name: 'Sentado/Tumbado ante estímulo suave',
+        shortName: 'Postura estímulo suave',
+        phase: 2,
+        difficulty: 'Intermedio',
+        bonesPerDay: 3,
+        rewardTip: 'Premia generosamente si elige mantener la postura en vez de saltar o irse tras el estímulo suave.',
+        guide: 'Pide sentar o tumbar y pasa suavemente el premio, una mano o un juguete a distancia prudente.',
+      },
+
+      // FASE 3 · OBEDIENCIA Y AUTOCONTROL (Días 46–70)
+      llamada_correa_larga: {
+        id: 'llamada_correa_larga',
+        name: 'Llamada desde otra habitación o parque con correa larga',
+        shortName: 'Llamada correa larga',
+        phase: 3,
+        difficulty: 'Difícil',
+        bonesPerDay: 4,
+        rewardTip: 'Usa premios de alto valor (queso, pavo, salchicha canina) y haz que venir a ti sea lo mejor del paseo.',
+        guide: 'Con correa larga de seguridad (5–10 m) o desde otra estancia, llama una vez con energía positiva y premia al llegar.',
+      },
+      espera_distraccion: {
+        id: 'espera_distraccion',
+        name: 'Espera con distracción (comida/juguete)',
+        shortName: 'Espera distracción',
+        phase: 3,
+        difficulty: 'Difícil',
+        bonesPerDay: 4,
+        rewardTip: 'El premio que está en el suelo o el juguete es la tentación: el premio de verdad sale de tu mano cuando espera.',
+        guide: 'Coloca un premio o juguete visible a cierta distancia y pide espera antes de dar permiso para acercarse o ignorarlo.',
+      },
+      caminar_junto_giros: {
+        id: 'caminar_junto_giros',
+        name: 'Caminar junto con giros y cambios de ritmo',
+        shortName: 'Junto giros y ritmo',
+        phase: 3,
+        difficulty: 'Difícil',
+        bonesPerDay: 4,
+        rewardTip: 'Premia cuando el perro sigue atento tus cambios de velocidad y giros sin adelantarse ni quedarse colgado.',
+        guide: 'Alterna paso normal, paso rápido, alto y giros a ambos lados manteniendo la correa suelta.',
+      },
+      autocontrol_puerta: {
+        id: 'autocontrol_puerta',
+        name: 'Autocontrol en la puerta',
+        shortName: 'Control en la puerta',
+        phase: 3,
+        difficulty: 'Difícil',
+        bonesPerDay: 4,
+        rewardTip: 'Abrir la puerta o salir a la calle solo ocurre cuando el perro espera sentado o tranquilo; premia ese autocontrol.',
+        guide: 'Entreabre la puerta de casa o del jardín: si intenta lanzarse, ciérrala con calma y vuelve a intentarlo.',
+      },
+
+      // FASE 4 · AVANZADO Y MAESTRÍA (Días 71–90)
+      llamada_distracciones_reales: {
+        id: 'llamada_distracciones_reales',
+        name: 'Llamada fiable con distracciones reales',
+        shortName: 'Llamada distracciones',
+        phase: 4,
+        difficulty: 'Maestro',
+        bonesPerDay: 5,
+        rewardTip: 'Si no responde en un entorno muy difícil, acércate y reduce la exigencia; protege siempre el valor de la llamada.',
+        guide: 'Practica en entornos reales con olores, paseantes o perros a distancia controlada, siempre con margen de seguridad.',
+      },
+      permanencia_prolongada: {
+        id: 'permanencia_prolongada',
+        name: 'Permanencia prolongada (60+ seg. / fuera de vista breve)',
+        shortName: 'Permanencia 60s+',
+        phase: 4,
+        difficulty: 'Maestro',
+        bonesPerDay: 5,
+        rewardTip: 'Aumenta segundos o pasos de forma gradual; vuelve antes de que el perro rompa la postura por ansiedad.',
+        guide: 'Usa el cronómetro para superar los 60 segundos o dar un paso breve fuera de su vista directa.',
+      },
+      encadenar_ordenes: {
+        id: 'encadenar_ordenes',
+        name: 'Encadenar órdenes (Sentar + Tumbar + Quieto + Ven)',
+        shortName: 'Secuencia encadenada',
+        phase: 4,
+        difficulty: 'Maestro',
+        bonesPerDay: 5,
+        rewardTip: 'Mantén fluidez y calma en toda la secuencia y entrega el premio grande al completar el encadenamiento.',
+        guide: 'Enlaza 3 o 4 ejercicios conocidos seguidos (por ejemplo: Sentar → Tumbar → Quieto → Ven) con señales claras.',
+      },
+      trucos_precision_avanzada: {
+        id: 'trucos_precision_avanzada',
+        name: 'Trucos o ejercicios de precisión avanzados',
+        shortName: 'Precisión / trucos',
+        phase: 4,
+        difficulty: 'Maestro',
+        bonesPerDay: 5,
+        rewardTip: 'Celebra la precisión y la iniciativa del perro; mantén el ambiente lúdico para que disfrute pensando.',
+        guide: 'Trabaja precisión fina (como "toca" a distancia, giro controlado, slalom o recoger/llevar un objeto suave).',
+      },
+    };
+
+    const EXERCISE_FILTER_OPTIONS = [
+      { id: 'all', name: 'General (90 días)', shortName: 'General' },
+      ...Object.values(EXERCISES_DB).map((ex) => ({ id: ex.id, name: ex.name, shortName: ex.shortName })),
+    ];
+
+    const CELEBRATION_MESSAGES = [
+      '¡Día completado! Tú y tu perro habéis sumado un paso real hacia la cima.',
+      '¡Qué buen trabajo en equipo! Sesión corta, limpia y con refuerzo positivo.',
+      '¡Huesitos al cofre! La constancia diaria construye un perro seguro y confiado.',
+      '¡Objetivo cumplido! Terminar con éxito hoy deja ganas de volver mañana.',
+      '¡Subida impecable! Cada repetición tranquila suma confianza mutua.',
+      '¡Gran sesión! Paciencia, claridad y premios bien puestos: así se avanza.',
+    ];
+
+    /**
+     * Devuelve metadatos de la fase (1 a 4) para cualquier día del 1 al 90
+     */
+    function getPhaseInfo(dayNum) {
+      if (dayNum <= 20) {
+        return {
+          phase: 1,
+          title: 'Fase 1 · Base Fácil',
+          rangeLabel: 'Días 1–20',
+          difficulty: 'Fácil',
+          badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        };
+      }
+      if (dayNum <= 45) {
+        return {
+          phase: 2,
+          title: 'Fase 2 · Control Intermedio',
+          rangeLabel: 'Días 21–45',
+          difficulty: 'Intermedio',
+          badgeClass: 'bg-orange-100 text-orange-950 border-orange-300',
+        };
+      }
+      if (dayNum <= 70) {
+        return {
+          phase: 3,
+          title: 'Fase 3 · Obediencia y Autocontrol',
+          rangeLabel: 'Días 46–70',
+          difficulty: 'Difícil',
+          badgeClass: 'bg-amber-100 text-amber-950 border-amber-300',
+        };
+      }
+      return {
+        phase: 4,
+        title: 'Fase 4 · Avanzado y Maestría',
+        rangeLabel: 'Días 71–90',
+        difficulty: 'Maestro',
+        badgeClass: 'bg-rose-100 text-rose-950 border-rose-300',
+      };
+    }
+
+    /**
+     * Genera el plan completo de 90 días de forma progresiva, incluyendo
+     * días de consolidación/descanso mental cada 5 días para evitar saturar al perro.
+     */
+    function buildPlan90Days() {
+      const plan = [];
+
+      const phase1Pools = [
+        ['mirar_nombre', 'sentar_basico', 'venir_cerca'],
+        ['sentar_basico', 'tocar_mano', 'quietud_corta'],
+        ['mirar_nombre', 'venir_cerca', 'tocar_mano'],
+        ['sentar_basico', 'quietud_corta', 'mirar_nombre'],
+      ];
+
+      const phase2Pools = [
+        ['tumbarse', 'quieto_distancia_corta', 'caminar_junto_corto'],
+        ['dejar_soltar', 'postura_estimulo_suave', 'tumbarse'],
+        ['caminar_junto_corto', 'quieto_distancia_corta', 'dejar_soltar'],
+        ['tumbarse', 'postura_estimulo_suave', 'caminar_junto_corto'],
+        ['quieto_distancia_corta', 'dejar_soltar', 'postura_estimulo_suave'],
+      ];
+
+      const phase3Pools = [
+        ['llamada_correa_larga', 'espera_distraccion', 'caminar_junto_giros'],
+        ['autocontrol_puerta', 'llamada_correa_larga', 'espera_distraccion'],
+        ['caminar_junto_giros', 'autocontrol_puerta', 'llamada_correa_larga'],
+        ['espera_distraccion', 'caminar_junto_giros', 'autocontrol_puerta'],
+        ['llamada_correa_larga', 'autocontrol_puerta', 'caminar_junto_giros'],
+      ];
+
+      const phase4Pools = [
+        ['llamada_distracciones_reales', 'permanencia_prolongada', 'encadenar_ordenes'],
+        ['permanencia_prolongada', 'trucos_precision_avanzada', 'llamada_distracciones_reales'],
+        ['encadenar_ordenes', 'llamada_distracciones_reales', 'trucos_precision_avanzada'],
+        ['permanencia_prolongada', 'encadenar_ordenes', 'trucos_precision_avanzada'],
+      ];
+
+      for (let day = 1; day <= 90; day++) {
+        const phaseMeta = getPhaseInfo(day);
+        // Cada 5 días (5, 10, 15... 90) programamos consolidación / descanso mental suave
+        const isConsolidation = day % 5 === 0;
+
+        if (isConsolidation) {
+          const reviewPool =
+            phaseMeta.phase === 1
+              ? ['mirar_nombre', 'sentar_basico']
+              : phaseMeta.phase === 2
+              ? ['tumbarse', 'dejar_soltar']
+              : phaseMeta.phase === 3
+              ? ['autocontrol_puerta', 'espera_distraccion']
+              : ['permanencia_prolongada', 'encadenar_ordenes'];
+
+          const exIds = [reviewPool[day % reviewPool.length]];
+          const exercises = exIds.map((exId, idx) => {
+            const def = EXERCISES_DB[exId];
+            return {
+              uid: `${exId}_${idx}`,
+              exerciseId: exId,
+              name: `${def.name} (repaso suave)`,
+              difficulty: def.difficulty,
+              sets: 2,
+              repsPerSet: 4,
+              targetSeconds: phaseMeta.phase >= 3 ? 25 : 10,
+              rewardTip: def.rewardTip,
+              guide: 'Repaso ligero y relajado para consolidar sin exigir más de la cuenta.',
+            };
+          });
+
+          plan.push({
+            day,
+            phase: phaseMeta.phase,
+            phaseTitle: phaseMeta.title,
+            difficulty: phaseMeta.difficulty,
+            isConsolidation: true,
+            goal: 'Consolidación y descanso mental: repaso muy suave, olfateo libre y cerrar con calma.',
+            bonesReward: 2 + phaseMeta.phase,
+            exercises,
+          });
+          continue;
+        }
+
+        let chosenIds = [];
+        let setsCount = 3;
+        let repsCount = 5;
+        let secTarget = 10;
+
+        if (phaseMeta.phase === 1) {
+          const idxInPhase = day - 1;
+          chosenIds = phase1Pools[idxInPhase % phase1Pools.length];
+          setsCount = day <= 10 ? 3 : 3;
+          repsCount = day <= 10 ? 5 : 6;
+          secTarget = day <= 10 ? 8 : 12;
+        } else if (phaseMeta.phase === 2) {
+          const idxInPhase = day - 21;
+          chosenIds = phase2Pools[idxInPhase % phase2Pools.length];
+          setsCount = 3;
+          repsCount = day <= 33 ? 6 : 7;
+          secTarget = day <= 33 ? 15 : 20;
+        } else if (phaseMeta.phase === 3) {
+          const idxInPhase = day - 46;
+          chosenIds = phase3Pools[idxInPhase % phase3Pools.length];
+          setsCount = 3;
+          repsCount = day <= 58 ? 6 : 7;
+          secTarget = day <= 58 ? 25 : 35;
+        } else {
+          const idxInPhase = day - 71;
+          chosenIds = phase4Pools[idxInPhase % phase4Pools.length];
+          setsCount = 4;
+          repsCount = day <= 80 ? 6 : 8;
+          secTarget = day <= 80 ? 45 : 65;
+        }
+
+        const exercises = chosenIds.map((exId, idx) => {
+          const def = EXERCISES_DB[exId];
+          let exSec = secTarget;
+          if (exId === 'quietud_corta') exSec = Math.min(12, 5 + Math.floor(day / 4));
+          if (exId === 'quieto_distancia_corta') exSec = 15 + Math.floor((day - 20) / 2);
+          if (exId === 'permanencia_prolongada') exSec = 60 + Math.max(0, (day - 71) * 2);
+
+          return {
+            uid: `${exId}_${idx}`,
+            exerciseId: exId,
+            name: def.name,
+            difficulty: def.difficulty,
+            sets: setsCount,
+            repsPerSet: repsCount,
+            targetSeconds: exSec,
+            rewardTip: def.rewardTip,
+            guide: def.guide,
+          };
+        });
+
+        const phaseGoals = {
+          1: 'Construir conexión, atención al nombre y bases sencillas con premios frecuentes.',
+          2: 'Ganar control corporal, calma ante estímulos suaves y primeros pasos con correa floja.',
+          3: 'Aumentar autocontrol, espera con distracciones y respuesta fiable en entornos variados.',
+          4: 'Consolidar fiabilidad con distracciones reales, permanencias largas y secuencias fluidas.',
+        };
+
+        plan.push({
+          day,
+          phase: phaseMeta.phase,
+          phaseTitle: phaseMeta.title,
+          difficulty: phaseMeta.difficulty,
+          isConsolidation: false,
+          goal: phaseGoals[phaseMeta.phase],
+          bonesReward: 3 + phaseMeta.phase * 2,
+          exercises,
+        });
+      }
+
+      return plan;
+    }
+
+    const PLAN_90_DAYS = buildPlan90Days();
+
+    /**
+     * Crea el estado inicial limpio para los 90 días
+     */
+    function createInitialState() {
+      const days = {};
+      for (const d of PLAN_90_DAYS) {
+        const exMap = {};
+        for (const ex of d.exercises) {
+          exMap[ex.uid] = {
+            completed: false,
+            setsDone: 0,
+            elapsedSeconds: 0,
+          };
+        }
+        days[d.day] = {
+          exercises: exMap,
+          quoteIndex: (d.day - 1) % CELEBRATION_MESSAGES.length,
+        };
+      }
+
+      return {
+        selectedDay: 1,
+        viewMode: 'day', // 'day' | 'mountain' | 'records' | 'calendar'
+        mountainExercise: 'all',
+        recordsFilter: 'all',
+        records: [],
+        days,
+      };
+    }
+
+    /**
+     * Carga el estado guardado desde localStorage con manejo seguro de errores
+     */
+    function loadState() {
+      const fallback = createInitialState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        const validModes = ['day', 'mountain', 'records', 'calendar'];
+        const mergedDays = { ...fallback.days };
+
+        if (parsed.days && typeof parsed.days === 'object') {
+          for (let d = 1; d <= 90; d++) {
+            if (parsed.days[d]) {
+              mergedDays[d] = {
+                ...fallback.days[d],
+                ...parsed.days[d],
+                exercises: {
+                  ...fallback.days[d].exercises,
+                  ...(parsed.days[d].exercises || {}),
+                },
+              };
+            }
+          }
+        }
+
+        return {
+          selectedDay: typeof parsed.selectedDay === 'number' && parsed.selectedDay >= 1 && parsed.selectedDay <= 90 ? parsed.selectedDay : 1,
+          viewMode: validModes.includes(parsed.viewMode) ? parsed.viewMode : 'day',
+          mountainExercise: typeof parsed.mountainExercise === 'string' ? parsed.mountainExercise : 'all',
+          recordsFilter: typeof parsed.recordsFilter === 'string' ? parsed.recordsFilter : 'all',
+          records: Array.isArray(parsed.records) ? parsed.records : [],
+          days: mergedDays,
+        };
+      } catch (err) {
+        console.error('Error al cargar estado de localStorage:', err);
+        return fallback;
+      }
+    }
+
+    let state = loadState();
+
+    // Gestión del cronómetro activo
+    let activeTimerKey = null;
+    let timerIntervalId = null;
+
+    function saveState(showToast = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (showToast) {
+          triggerToast('Guardado');
+        }
+      } catch (err) {
+        console.error('Error al guardar en localStorage:', err);
+      }
+    }
+
+    let toastTimeout = null;
+    function triggerToast(text) {
+      const el = document.getElementById('toast-msg');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 1500);
+    }
+
+    function formatTime(totalSec) {
+      const sec = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const mins = Math.floor(sec / 60);
+      const rem = sec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function getTodayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    /**
+     * Comprueba si todos los ejercicios de un día están completados
+     */
+    function isDayCompleted(dayNum) {
+      const dayPlan = PLAN_90_DAYS[dayNum - 1];
+      const dayState = state.days[dayNum];
+      if (!dayPlan || !dayState) return false;
+      return dayPlan.exercises.every((ex) => Boolean(dayState.exercises?.[ex.uid]?.completed));
+    }
+
+    function getCompletedDaysCount() {
+      let count = 0;
+      for (let d = 1; d <= 90; d++) {
+        if (isDayCompleted(d)) count++;
+      }
+      return count;
+    }
+
+    /**
+     * Calcula el total de huesitos acumulados y el máximo posible en los 90 días
+     */
+    function getTotalBonesStats() {
+      let earned = 0;
+      let maxBones = 0;
+      for (const dayPlan of PLAN_90_DAYS) {
+        maxBones += dayPlan.bonesReward;
+        if (isDayCompleted(dayPlan.day)) {
+          earned += dayPlan.bonesReward;
+        }
+      }
+      return { earned, maxBones };
+    }
+
+    /**
+     * Calcula el progreso en la montaña (general de 90 días o por ejercicio individual)
+     */
+    function getMountainProgress(exerciseId = 'all') {
+      if (exerciseId === 'all') {
+        const doneDays = getCompletedDaysCount();
+        const pct = Math.round((doneDays / 90) * 100);
+        const meters = Math.round((doneDays / 90) * 1800); // 1.800 m simbólicos hasta la cima
+        const bonesStats = getTotalBonesStats();
+        return {
+          pct,
+          meters,
+          maxMeters: 1800,
+          doneDays,
+          totalDays: 90,
+          bonesEarned: bonesStats.earned,
+          bonesMax: bonesStats.maxBones,
+          summaryText: `${doneDays} de 90 días completados · ${bonesStats.earned} / ${bonesStats.maxBones} huesitos`,
+          detailText: `${pct}% del ascenso · ${meters} m / 1.800 m`,
+        };
+      }
+
+      let totalWeight = 0;
+      let earnedWeight = 0;
+      let sessionsTotal = 0;
+      let sessionsDone = 0;
+      let bonesFromEx = 0;
+
+      for (const dayPlan of PLAN_90_DAYS) {
+        const dayState = state.days[dayPlan.day];
+        dayPlan.exercises.forEach((ex) => {
+          if (ex.exerciseId !== exerciseId) return;
+          sessionsTotal += 1;
+          const targetSets = Math.max(1, Number(ex.sets || 1));
+          totalWeight += targetSets;
+
+          const exState = dayState?.exercises?.[ex.uid];
+          if (exState?.completed) {
+            sessionsDone += 1;
+            earnedWeight += targetSets;
+            bonesFromEx += Math.max(1, Math.round(dayPlan.bonesReward / dayPlan.exercises.length));
+          } else {
+            earnedWeight += Math.min(targetSets, Number(exState?.setsDone || 0));
+          }
+        });
+      }
+
+      const pct = totalWeight > 0 ? Math.round((earnedWeight / totalWeight) * 100) : 0;
+      const meters = Math.round((pct / 100) * 1800);
+      const exDef = EXERCISES_DB[exerciseId];
+
+      return {
+        pct,
+        meters,
+        maxMeters: 1800,
+        doneDays: sessionsDone,
+        totalDays: sessionsTotal,
+        bonesEarned: bonesFromEx,
+        bonesMax: null,
+        summaryText: `${sessionsDone} de ${sessionsTotal} sesiones · ${earnedWeight}/${totalWeight} tandas`,
+        detailText: `${exDef?.shortName || exerciseId}: ${pct}% · ${meters} m`,
+      };
+    }
+
+    function getChestStatus(pct) {
+      if (pct >= 100) return { label: '¡Cofre abierto en la cima!', open: true, shine: true };
+      if (pct >= 65) return { label: 'Cofre rebosante de huesitos', open: true, shine: true };
+      if (pct >= 30) return { label: 'Cofre llenándose de huesitos', open: false, shine: true };
+      return { label: 'Cofre esperando en la cima', open: false, shine: false };
+    }
+
+    function stopActiveTimer() {
+      if (timerIntervalId) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+      activeTimerKey = null;
+    }
+
+    function toggleTimer(timerKey, getSecFn, setSecFn) {
+      if (activeTimerKey === timerKey) {
+        stopActiveTimer();
+        saveState(true);
+        renderAll();
+        return;
+      }
+
+      stopActiveTimer();
+      activeTimerKey = timerKey;
+      renderAll();
+
+      timerIntervalId = setInterval(() => {
+        const nextSec = getSecFn() + 1;
+        setSecFn(nextSec);
+        saveState(false);
+
+        const displayEl = document.querySelector(`[data-timer-display="${timerKey}"]`);
+        if (displayEl) {
+          displayEl.textContent = formatTime(nextSec);
+        }
+      }, 1000);
+    }
+
+    /**
+     * Renderiza la cabecera, progreso global, huesitos, pestañas y cinta de 90 días
+     */
+    function renderHeader() {
+      const doneDays = getCompletedDaysCount();
+      const pct = Math.round((doneDays / 90) * 100);
+      const bones = getTotalBonesStats();
+
+      document.getElementById('header-bones-badge').textContent = `🦴 ${bones.earned} huesitos`;
+      document.getElementById('global-progress-text').textContent = `${doneDays} / 90 días (${pct}%)`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.tab === state.viewMode;
+        btn.className = `tab-btn py-1.5 px-2 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1 ${
+          isActive
+            ? 'bg-warm-orange text-white shadow-xs'
+            : 'text-orange-200/80 hover:text-white hover:bg-cocoa-800/80'
+        }`;
+      });
+
+      const strip = document.getElementById('day-strip');
+      strip.innerHTML = '';
+
+      if (state.viewMode !== 'day') {
+        strip.classList.add('hidden');
+        return;
+      }
+      strip.classList.remove('hidden');
+
+      for (let d = 1; d <= 90; d++) {
+        const planItem = PLAN_90_DAYS[d - 1];
+        const done = isDayCompleted(d);
+        const selected = state.selectedDay === d;
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.setAttribute('role', 'tab');
+        pill.setAttribute('aria-selected', String(selected));
+        pill.dataset.dayPill = d;
+
+        let classes = 'px-2.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-1 border ';
+        if (selected) {
+          classes += 'bg-warm-orange text-white border-orange-400 shadow-sm';
+        } else if (done) {
+          classes += 'bg-emerald-950/80 text-emerald-300 border-emerald-500/40 hover:bg-emerald-900/80';
+        } else if (planItem.isConsolidation) {
+          classes += 'bg-cocoa-800/75 text-amber-200 border-amber-400/25 hover:bg-cocoa-800';
+        } else {
+          classes += 'bg-cocoa-800 text-orange-100 border-orange-300/15 hover:bg-cocoa-700';
+        }
+
+        pill.className = classes;
+        pill.innerHTML = `
+          <span>D${d}</span>
+          ${done ? `<span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-emerald-400 text-cocoa-950 text-[9px] font-black">✓</span>` : ''}
+        `;
+
+        pill.addEventListener('click', () => {
+          stopActiveTimer();
+          state.selectedDay = d;
+          state.viewMode = 'day';
+          saveState(false);
+          renderAll();
+          scrollPillIntoView(d);
+        });
+
+        strip.appendChild(pill);
+      }
+    }
+
+    function scrollPillIntoView(dayNum) {
+      const pill = document.querySelector(`[data-day-pill="${dayNum}"]`);
+      if (pill) {
+        pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    /**
+     * Renderiza la tarjeta de celebración y recompensa de huesitos al completar el día
+     */
+    function renderDayCelebrationCard(dayPlan) {
+      const dayNum = dayPlan.day;
+      const done = isDayCompleted(dayNum);
+      const dayState = state.days[dayNum];
+      const msgIdx = Number(dayState.quoteIndex || 0);
+      const message = CELEBRATION_MESSAGES[msgIdx % CELEBRATION_MESSAGES.length];
+
+      if (!done) {
+        return `
+          <div class="bg-slate-100/90 rounded-2xl p-3.5 border border-dashed border-slate-300 text-center">
+            <p class="text-xs font-semibold text-slate-600">
+              Completa todos los ejercicios del Día ${dayNum} para ganar <strong class="text-amber-700">+${dayPlan.bonesReward} huesitos 🦴</strong> y desbloquear la celebración.
+            </p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bg-gradient-to-br from-cocoa-900 to-cocoa-800 text-orange-50 rounded-3xl p-4 shadow-md border border-amber-400/35 space-y-3 check-pop">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
+              ✓ Día ${dayNum} completado
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-xs font-black">
+              +${dayPlan.bonesReward} 🦴 huesitos
+            </span>
+          </div>
+          <p class="text-sm font-semibold text-orange-50 leading-relaxed">
+            ${message}
+          </p>
+          <div class="flex items-center justify-end">
+            <button
+              type="button"
+              id="btn-next-quote"
+              class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-orange-100 transition active:scale-95"
+            >
+              Otro mensaje
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Renderiza la pestaña 'Hoy' (Entrenamiento diario)
+     */
+    function renderDayDetail(container) {
+      const dayNum = state.selectedDay;
+      const dayPlan = PLAN_90_DAYS[dayNum - 1];
+      const dayState = state.days[dayNum];
+      const phaseMeta = getPhaseInfo(dayNum);
+      const dayDone = isDayCompleted(dayNum);
+
+      const totalEx = dayPlan.exercises.length;
+      const doneEx = dayPlan.exercises.filter((ex) => dayState.exercises?.[ex.uid]?.completed).length;
+
+      let html = `
+        <!-- Cabecera de día, fase, dificultad y objetivo -->
+        <div class="bg-white rounded-3xl p-4 shadow-xs border ${dayDone ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-orange-200/80'} space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-warm-orange">
+              Día ${dayNum} de 90 · ${dayPlan.phaseTitle}
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${phaseMeta.badgeClass}">
+              ${dayPlan.difficulty}
+            </span>
+          </div>
+
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-black text-cocoa-950">
+                ${dayPlan.isConsolidation ? `Día ${dayNum} · Consolidación suave` : `Entrenamiento del Día ${dayNum}`}
+              </h2>
+              <p class="text-xs text-stone-600 mt-1 leading-relaxed">${dayPlan.goal}</p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-orange-100 flex items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-stone-700">
+              ${dayDone ? '✓ Día completado' : `Ejercicios: ${doneEx} / ${totalEx}`}
+            </span>
+            <span class="font-extrabold text-warm-orange">
+              Recompensa: +${dayPlan.bonesReward} 🦴
+            </span>
+          </div>
+        </div>
+
+        <!-- Aviso discreto de refuerzo positivo en tono cálido -->
+        <div class="bg-amber-50/95 border border-amber-200/90 rounded-2xl px-3.5 py-2.5 text-[11px] text-cocoa-900 leading-relaxed">
+          <strong class="font-extrabold text-warm-orange">Refuerzo positivo:</strong> sesiones cortas de <strong>5–10 min</strong>, premios pequeños y sabrosos, y termina siempre con un éxito fácil para tu perro.
+        </div>
+      `;
+
+      const cardsContainer = document.createElement('div');
+      cardsContainer.className = 'space-y-3';
+
+      dayPlan.exercises.forEach((ex) => {
+        const exState = dayState.exercises[ex.uid] || { completed: false, setsDone: 0, elapsedSeconds: 0 };
+        const timerKey = `day-${dayNum}-ex-${ex.uid}`;
+        const isRunning = activeTimerKey === timerKey;
+        const isDone = Boolean(exState.completed);
+        const setsDone = Number(exState.setsDone || 0);
+        const targetSets = Number(ex.sets || 1);
+        const elapsed = Number(exState.elapsedSeconds || 0);
+
+        const card = document.createElement('article');
+        card.className = `bg-white rounded-3xl p-4 shadow-xs border transition ${
+          isDone ? 'border-emerald-300 bg-emerald-50/25' : 'border-orange-200/80'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-orange-100/80 text-cocoa-900 border border-orange-200">
+                  ${ex.difficulty}
+                </span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-cocoa-900 text-orange-50">
+                  ${targetSets} tandas × ${ex.repsPerSet} reps
+                </span>
+                <span class="text-[11px] font-semibold text-stone-500">
+                  Meta tiempo: <strong class="text-stone-700">${ex.targetSeconds}s</strong>
+                </span>
+              </div>
+              <h3 class="text-sm font-extrabold text-cocoa-950">${ex.name}</h3>
+            </div>
+
+            <!-- Check individual de completado -->
+            <button
+              type="button"
+              data-action="toggle-check"
+              data-ex-uid="${ex.uid}"
+              class="w-10 h-10 rounded-2xl border-2 flex items-center justify-center shrink-0 transition active:scale-90 ${
+                isDone
+                  ? 'bg-warm-mint border-warm-mint text-white check-pop'
+                  : 'bg-white border-orange-300 text-transparent hover:border-warm-orange'
+              }"
+              title="${isDone ? 'Desmarcar ejercicio' : 'Marcar ejercicio completado'}"
+              aria-label="${isDone ? 'Desmarcar ' + ex.name : 'Marcar ' + ex.name + ' como completado'}"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Instrucción de refuerzo positivo y guía breve -->
+          <div class="mt-2.5 bg-orange-50/70 rounded-2xl p-2.5 border border-orange-200/70 space-y-1">
+            <p class="text-[11px] text-stone-700 leading-relaxed">
+              <strong class="text-warm-orange font-extrabold">Premio positivo:</strong> ${ex.rewardTip}
+            </p>
+            <p class="text-[11px] text-stone-500 leading-relaxed">
+              ${ex.guide}
+            </p>
+          </div>
+
+          <!-- Contador de tandas/repeticiones + cronómetro con iniciar/pausar/reiniciar -->
+          <div class="mt-3 pt-3 border-t border-orange-100 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="text-xs font-bold text-stone-700">
+                Tandas: <span class="text-cocoa-950 font-black">${setsDone} / ${targetSets}</span>
+                <span class="text-[11px] font-medium text-stone-500">(${setsDone * ex.repsPerSet} / ${targetSets * ex.repsPerSet} reps)</span>
+              </div>
+
+              <button
+                type="button"
+                data-action="add-set"
+                data-ex-uid="${ex.uid}"
+                class="px-3 py-1.5 rounded-xl bg-orange-100 hover:bg-orange-200/80 text-warm-orange border border-orange-300 text-xs font-extrabold transition active:scale-95"
+              >
+                +1 tanda (${ex.repsPerSet} reps)
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-orange-50/60 px-2.5 py-2 rounded-2xl border border-orange-200/70 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold text-stone-500">Cronómetro:</span>
+                <span data-timer-display="${timerKey}" class="text-xs font-black font-mono text-cocoa-950">${formatTime(elapsed)}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  data-action="toggle-timer"
+                  data-ex-uid="${ex.uid}"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition active:scale-95 ${
+                    isRunning
+                      ? 'bg-amber-500 hover:bg-amber-600 text-white'
+                      : 'bg-cocoa-900 hover:bg-cocoa-800 text-orange-50'
+                  }"
+                >
+                  ${isRunning ? 'Pausar' : elapsed > 0 ? 'Seguir' : 'Iniciar'}
+                </button>
+                <button
+                  type="button"
+                  data-action="reset-timer"
+                  data-ex-uid="${ex.uid}"
+                  class="px-2 py-1 rounded-lg bg-white hover:bg-orange-100 text-stone-600 border border-orange-200 text-[11px] font-bold transition active:scale-95"
+                  title="Reiniciar cronómetro"
+                >
+                  Reiniciar
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        cardsContainer.appendChild(card);
+      });
+
+      html += '';
+      container.innerHTML = html;
+      container.appendChild(cardsContainer);
+
+      const celebWrapper = document.createElement('div');
+      celebWrapper.innerHTML = renderDayCelebrationCard(dayPlan);
+      container.appendChild(celebWrapper);
+
+      // Eventos en tarjetas de ejercicios
+      cardsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+
+        const action = btn.dataset.action;
+        const exUid = btn.dataset.exUid;
+        const exPlan = dayPlan.exercises.find((item) => item.uid === exUid);
+        if (!exPlan) return;
+
+        const currentExState = state.days[dayNum].exercises[exUid];
+        const timerKey = `day-${dayNum}-ex-${exUid}`;
+
+        if (action === 'toggle-check') {
+          const nextDone = !currentExState.completed;
+          currentExState.completed = nextDone;
+          if (nextDone && Number(currentExState.setsDone || 0) < Number(exPlan.sets || 1)) {
+            currentExState.setsDone = Number(exPlan.sets || 1);
+          }
+          if (nextDone && activeTimerKey === timerKey) stopActiveTimer();
+          saveState(true);
+          renderAll();
+        } else if (action === 'add-set') {
+          const targetSets = Number(exPlan.sets || 1);
+          const nextSets = Math.min(targetSets, Number(currentExState.setsDone || 0) + 1);
+          currentExState.setsDone = nextSets;
+          if (nextSets >= targetSets) {
+            currentExState.completed = true;
+            if (activeTimerKey === timerKey) stopActiveTimer();
+          }
+          saveState(true);
+          renderAll();
+        } else if (action === 'toggle-timer') {
+          toggleTimer(
+            timerKey,
+            () => Number(state.days[dayNum].exercises[exUid].elapsedSeconds || 0),
+            (val) => { state.days[dayNum].exercises[exUid].elapsedSeconds = val; }
+          );
+        } else if (action === 'reset-timer') {
+          if (activeTimerKey === timerKey) stopActiveTimer();
+          currentExState.elapsedSeconds = 0;
+          saveState(true);
+          renderAll();
+        }
+      });
+
+      document.getElementById('btn-next-quote')?.addEventListener('click', () => {
+        const curr = Number(state.days[dayNum].quoteIndex || 0);
+        state.days[dayNum].quoteIndex = (curr + 1) % CELEBRATION_MESSAGES.length;
+        saveState(false);
+        renderAll();
+      });
+    }
+
+    /**
+     * Renderiza la pestaña 'Montaña' con ascenso hacia el Cofre del Tesoro con Huesitos
+     */
+    function renderMountainView(container) {
+      const selectedEx = state.mountainExercise || 'all';
+      const prog = getMountainProgress(selectedEx);
+      const chest = getChestStatus(prog.pct);
+
+      const t = Math.min(1, Math.max(0, prog.pct / 100));
+      const climberX = 46 + t * 246; // De base (x=46) a cima junto al cofre (x=292)
+      const climberY = 152 - t * 108; // De base (y=152) a cima (y=44)
+
+      // Cantidad visual de huesitos dentro del cofre según progreso
+      const bonesInChest = Math.max(1, Math.min(6, Math.round((prog.pct / 100) * 6)));
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-4 shadow-xs border border-orange-200/80 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-warm-orange">Ascenso hacia la cima</span>
+              <h2 class="text-lg font-black text-cocoa-950">Montaña y Cofre de Huesitos</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+              ${prog.pct}%
+            </span>
+          </div>
+
+          <!-- Selector General (90 días) o por ejercicio individual -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${EXERCISE_FILTER_OPTIONS.map((opt) => {
+              const active = selectedEx === opt.id;
+              return `
+                <button
+                  type="button"
+                  data-mtn-ex="${opt.id}"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition border ${
+                    active
+                      ? 'bg-warm-orange text-white border-warm-orange'
+                      : 'bg-orange-50 text-cocoa-900 border-orange-200 hover:bg-orange-100'
+                  }"
+                >
+                  ${opt.shortName}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Escena SVG cálida de montaña + sendero + cofre del tesoro con huesitos -->
+          <div class="bg-gradient-to-b from-amber-50 via-orange-50/70 to-emerald-50/60 rounded-2xl p-3 border border-orange-200/80">
+            <svg viewBox="0 0 360 185" class="w-full h-48" role="img" aria-label="Ascenso por la montaña hacia el cofre de huesitos">
+              <!-- Sol cálido superior -->
+              <circle cx="62" cy="30" r="11" fill="#FBBF24" />
+
+              <!-- Montaña secundaria -->
+              <polygon points="115,162 220,72 342,162" fill="#FED7AA" opacity="0.7" />
+
+              <!-- Montaña principal -->
+              <polygon points="18,162 292,44 345,162" fill="#FFEDD5" stroke="#EA580C" stroke-width="2" stroke-linejoin="round" />
+
+              <!-- Tramo escalado -->
+              <polyline points="46,152 ${climberX},${climberY}" fill="none" stroke="#10B981" stroke-width="5" stroke-linecap="round" />
+
+              <!-- Sendero restante -->
+              <polyline points="${climberX},${climberY} 292,44" fill="none" stroke="#9A3412" stroke-width="3" stroke-dasharray="5 5" stroke-linecap="round" />
+
+              <!-- Cofre del tesoro con huesitos en la cima -->
+              <g transform="translate(274, 14)" class="${chest.shine ? 'chest-glow' : ''}">
+                ${
+                  chest.open
+                    ? `<path d="M4 16 L10 5 L34 5 L40 16 Z" fill="#D97706" stroke="#78350F" stroke-width="2" stroke-linejoin="round" />`
+                    : `<path d="M4 16 C4 9, 38 9, 38 16 Z" fill="#D97706" stroke="#78350F" stroke-width="2" />`
+                }
+
+                ${
+                  bonesInChest >= 1
+                    ? `<rect x="11" y="7" width="18" height="5" rx="2.5" fill="#FFFBEB" stroke="#B45309" stroke-width="1.2" />`
+                    : ''
+                }
+                ${
+                  bonesInChest >= 3
+                    ? `<rect x="15" y="4" width="16" height="5" rx="2.5" transform="rotate(-12 23 6)" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2" />`
+                    : ''
+                }
+                ${
+                  bonesInChest >= 5
+                    ? `<circle cx="11" cy="9" r="3" fill="#FFFBEB" /><circle cx="29" cy="9" r="3" fill="#FFFBEB" />`
+                    : ''
+                }
+
+                <rect x="4" y="16" width="34" height="20" rx="4" fill="#F59E0B" stroke="#78350F" stroke-width="2" />
+                <line x1="14" y1="16" x2="14" y2="36" stroke="#92400E" stroke-width="2" />
+                <line x1="28" y1="16" x2="28" y2="36" stroke="#92400E" stroke-width="2" />
+                <rect x="18.5" y="22" width="5" height="7" rx="1.5" fill="#FEF08A" stroke="#78350F" stroke-width="1.5" />
+              </g>
+
+              <!-- Marcador del binomio perro/guía en la ladera -->
+              <circle cx="${climberX}" cy="${climberY}" r="9" fill="#EA580C" stroke="#FFFFFF" stroke-width="2.5" />
+              <circle cx="${climberX}" cy="${climberY}" r="3.5" fill="#FFFFFF" />
+
+              <!-- Etiquetas -->
+              <text x="20" y="176" font-size="10" font-weight="700" fill="#7C2D12">Base · D1</text>
+              <text x="262" y="176" font-size="10" font-weight="800" fill="#23140A">Cofre · D90</text>
+            </svg>
+
+            <div class="mt-2 pt-2.5 border-t border-orange-200/70 flex items-center justify-between gap-2 text-xs">
+              <div>
+                <span class="font-extrabold text-cocoa-950 block">${chest.label}</span>
+                <span class="text-stone-600">${prog.summaryText}</span>
+              </div>
+              <div class="text-right">
+                <span class="font-extrabold text-warm-orange block">${prog.meters} m</span>
+                <span class="font-extrabold text-amber-700">🦴 ${prog.bonesEarned}${prog.bonesMax ? ` / ${prog.bonesMax}` : ''}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hitos de las 4 fases -->
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            ${[
+              { label: 'Fase 1', target: 22 },
+              { label: 'Fase 2', target: 50 },
+              { label: 'Fase 3', target: 78 },
+              { label: 'Cofre', target: 100 },
+            ].map((st) => {
+              const reached = prog.pct >= st.target;
+              return `
+                <div class="rounded-2xl p-2 border ${
+                  reached
+                    ? 'bg-amber-50 border-amber-300 text-amber-950'
+                    : 'bg-orange-50/50 border-orange-200/80 text-stone-500'
+                }">
+                  <span class="text-[11px] font-extrabold block">${st.label}</span>
+                  <span class="text-[10px] font-bold">${reached ? '🦴 Listo' : `${st.target}%`}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-mtn-ex]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mountainExercise = btn.dataset.mtnEx;
+          saveState(false);
+          renderAll();
+        });
+      });
+    }
+
+    /**
+     * Renderiza la pestaña 'Marcas' (formulario, mejores marcas y listado cronológico)
+     */
+    function renderRecordsView(container) {
+      const filter = state.recordsFilter || 'all';
+      const filtered = state.records.filter((r) => (filter === 'all' ? true : r.exerciseId === filter));
+
+      // Agrupa última/mejor nota por ejercicio para resumen rápido
+      const bestByExercise = {};
+      for (const rec of state.records) {
+        if (!bestByExercise[rec.exerciseId]) {
+          bestByExercise[rec.exerciseId] = rec;
+        }
+      }
+      const summaryItems = Object.values(bestByExercise);
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-4 shadow-xs border border-orange-200/80 space-y-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-warm-orange">Progreso medible</span>
+            <h2 class="text-lg font-black text-cocoa-950">Historial de marcas y logros</h2>
+            <p class="text-xs text-stone-500 mt-0.5">
+              Anota segundos de "quieto", metros de llamada, repeticiones limpias o avances en el paseo.
+            </p>
+          </div>
+
+          <!-- Formulario rápido de marca -->
+          <form id="form-add-record" class="bg-orange-50/60 rounded-2xl p-3.5 border border-orange-200/80 space-y-2.5">
+            <div class="text-xs font-extrabold text-cocoa-900">Registrar nueva marca</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="rec-exercise" class="text-[10px] font-bold text-stone-500 block mb-1">Ejercicio</label>
+                <select id="rec-exercise" class="w-full bg-white border border-orange-200 rounded-xl px-2.5 py-2 text-xs font-bold text-cocoa-900">
+                  ${Object.values(EXERCISES_DB).map((ex) => `<option value="${ex.id}">${ex.shortName}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label for="rec-day" class="text-[10px] font-bold text-stone-500 block mb-1">Día del plan (1–90)</label>
+                <input id="rec-day" type="number" min="1" max="90" value="${state.selectedDay}" class="w-full bg-white border border-orange-200 rounded-xl px-2.5 py-2 text-xs font-bold text-cocoa-900" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="rec-value" class="text-[10px] font-bold text-stone-500 block mb-1">Marca lograda</label>
+                <input id="rec-value" type="text" required placeholder="Ej. 45 seg quieto o 12 m" class="w-full bg-white border border-orange-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-cocoa-950" />
+              </div>
+              <div>
+                <label for="rec-notes" class="text-[10px] font-bold text-stone-500 block mb-1">Nota</label>
+                <input id="rec-notes" type="text" placeholder="Ej. Parque tranquilo, premio pavo" class="w-full bg-white border border-orange-200 rounded-xl px-2.5 py-2 text-xs font-semibold text-cocoa-950" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-warm-orange hover:bg-orange-700 active:scale-[0.99] text-xs font-extrabold text-white transition">
+              Guardar marca
+            </button>
+          </form>
+
+          <!-- Resumen de últimas/mejores marcas registradas -->
+          ${
+            summaryItems.length > 0
+              ? `
+                <div class="space-y-1.5">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-stone-400">Resumen por ejercicio</div>
+                  <div class="grid grid-cols-2 gap-2">
+                    ${summaryItems.slice(0, 6).map((item) => {
+                      const exDef = EXERCISES_DB[item.exerciseId];
+                      return `
+                        <div class="p-2.5 rounded-2xl bg-amber-50/80 border border-amber-200/90">
+                          <span class="text-[10px] font-bold text-amber-900 block truncate">${exDef?.shortName || item.exerciseId}</span>
+                          <span class="text-xs font-black text-cocoa-950 block mt-0.5 truncate">${item.value}</span>
+                          <span class="text-[10px] text-stone-500">Día ${item.day}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `
+              : ''
+          }
+
+          <!-- Filtro por ejercicio -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${EXERCISE_FILTER_OPTIONS.map((opt) => {
+              const active = filter === opt.id;
+              return `
+                <button
+                  type="button"
+                  data-rec-filter="${opt.id}"
+                  class="px-2.5 py-1 rounded-xl text-[11px] font-bold shrink-0 border transition ${
+                    active
+                      ? 'bg-warm-orange text-white border-warm-orange'
+                      : 'bg-orange-50 text-stone-600 border-orange-200 hover:bg-orange-100'
+                  }"
+                >
+                  ${opt.shortName}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Listado cronológico -->
+          <div class="space-y-2">
+            ${
+              filtered.length === 0
+                ? `<div class="text-center py-6 bg-orange-50/50 rounded-2xl border border-dashed border-orange-200 text-xs text-stone-500">
+                     Aún no hay marcas guardadas en este filtro. ¡Registra la primera marca de tu perro arriba!
+                   </div>`
+                : filtered.map((rec) => {
+                    const exDef = EXERCISES_DB[rec.exerciseId];
+                    return `
+                      <div class="p-3 rounded-2xl bg-orange-50/50 border border-orange-200/80 flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-xs font-extrabold text-cocoa-950">${exDef?.name || rec.exerciseId}</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-950">Día ${rec.day}</span>
+                            <span class="text-[10px] font-medium text-stone-400">${rec.date || ''}</span>
+                          </div>
+                          <div class="text-sm font-black text-warm-orange mt-0.5">${rec.value}</div>
+                          ${rec.notes ? `<p class="text-[11px] text-stone-600 mt-0.5">${rec.notes}</p>` : ''}
+                        </div>
+                        <button
+                          type="button"
+                          data-delete-rec="${rec.id}"
+                          class="px-2 py-1 rounded-lg text-[11px] font-bold text-rose-600 hover:bg-rose-50 transition shrink-0"
+                        >
+                          Borrar
+                        </button>
+                      </div>
+                    `;
+                  }).join('')
+            }
+          </div>
+        </div>
+      `;
+
+      document.getElementById('form-add-record')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const exerciseId = document.getElementById('rec-exercise').value;
+        const dayVal = Math.min(90, Math.max(1, Number(document.getElementById('rec-day').value) || state.selectedDay));
+        const valText = document.getElementById('rec-value').value.trim();
+        const notesText = document.getElementById('rec-notes').value.trim();
+        if (!valText) return;
+
+        state.records.unshift({
+          id: `rec-${Date.now()}`,
+          day: dayVal,
+          date: getTodayISO(),
+          exerciseId,
+          value: valText,
+          notes: notesText,
+        });
+        saveState(true);
+        renderAll();
+      });
+
+      container.querySelectorAll('[data-rec-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.recordsFilter = btn.dataset.recFilter;
+          saveState(false);
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll('[data-delete-rec]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idToDel = btn.dataset.deleteRec;
+          state.records = state.records.filter((r) => r.id !== idToDel);
+          saveState(true);
+          renderAll();
+        });
+      });
+    }
+
+    /**
+     * Renderiza la pestaña 'Mapa 90d' organizada por las 4 fases progresivas
+     */
+    function renderCalendarView(container) {
+      const phases = [
+        { phase: 1, title: 'Fase 1 · Base Fácil', range: 'Días 1–20', diff: 'Fácil', start: 1, end: 20 },
+        { phase: 2, title: 'Fase 2 · Control Intermedio', range: 'Días 21–45', diff: 'Intermedio', start: 21, end: 45 },
+        { phase: 3, title: 'Fase 3 · Obediencia y Autocontrol', range: 'Días 46–70', diff: 'Difícil', start: 46, end: 70 },
+        { phase: 4, title: 'Fase 4 · Avanzado y Maestría', range: 'Días 71–90', diff: 'Maestro', start: 71, end: 90 },
+      ];
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-4 shadow-xs border border-orange-200/80 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-cocoa-950">Mapa de 90 días</h2>
+              <p class="text-xs text-stone-500">De fácil a maestro en 4 fases. Toca un día para abrirlo.</p>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-cocoa-900 text-orange-50">4 fases</span>
+          </div>
+
+          ${phases.map((ph) => {
+            const slice = PLAN_90_DAYS.slice(ph.start - 1, ph.end);
+            const doneInPhase = slice.filter((d) => isDayCompleted(d.day)).length;
+
+            return `
+              <div class="pt-2 border-t border-orange-100 first:border-t-0 first:pt-0">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <div>
+                    <span class="text-xs font-extrabold text-cocoa-950">${ph.title}</span>
+                    <span class="text-[10px] font-bold text-stone-400 ml-1">(${ph.range})</span>
+                  </div>
+                  <span class="text-[11px] font-bold text-warm-orange">${doneInPhase}/${slice.length}</span>
+                </div>
+
+                <div class="grid grid-cols-7 gap-1.5">
+                  ${slice.map((item) => {
+                    const done = isDayCompleted(item.day);
+                    const isCurrent = state.selectedDay === item.day;
+                    let cls = 'aspect-square rounded-xl p-1 flex flex-col items-center justify-center text-center transition border active:scale-95 ';
+
+                    if (done) {
+                      cls += 'bg-emerald-50 border-emerald-400 text-emerald-950';
+                    } else if (isCurrent) {
+                      cls += 'bg-orange-100 border-warm-orange text-cocoa-950 ring-2 ring-warm-orange/30';
+                    } else if (item.isConsolidation) {
+                      cls += 'bg-amber-50/70 border-amber-200 text-stone-700';
+                    } else {
+                      cls += 'bg-white border-orange-200/80 text-cocoa-900 hover:border-orange-300';
+                    }
+
+                    const subTag = done ? '✓' : item.isConsolidation ? 'REPASO' : `🦴${item.bonesReward}`;
+
+                    return `
+                      <button type="button" data-cal-day="${item.day}" class="${cls}">
+                        <span class="text-[11px] font-extrabold leading-none">${item.day}</span>
+                        <span class="text-[9px] font-bold mt-1 opacity-85">${subTag}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('[data-cal-day]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = Number(btn.dataset.calDay);
+          stopActiveTimer();
+          state.selectedDay = d;
+          state.viewMode = 'day';
+          saveState(false);
+          renderAll();
+          scrollPillIntoView(d);
+        });
+      });
+    }
+
+    /**
+     * Renderiza el pie de página de navegación de días
+     */
+    function renderFooter() {
+      const footerEl = document.getElementById('main-footer');
+      if (state.viewMode !== 'day') {
+        footerEl?.classList.add('hidden');
+        return;
+      }
+      footerEl?.classList.remove('hidden');
+
+      const prevBtn = document.getElementById('btn-prev-day');
+      const nextBtn = document.getElementById('btn-next-day');
+      const badge = document.getElementById('footer-status-badge');
+
+      prevBtn.disabled = state.selectedDay <= 1;
+      nextBtn.disabled = state.selectedDay >= 90;
+
+      if (isDayCompleted(state.selectedDay)) {
+        badge.textContent = `Día ${state.selectedDay} ✓ Completado`;
+        badge.className = 'text-xs font-extrabold text-emerald-700';
+      } else {
+        badge.textContent = `Día ${state.selectedDay} · En progreso`;
+        badge.className = 'text-xs font-extrabold text-cocoa-950';
+      }
+    }
+
+    /**
+     * Renderiza la aplicación completa
+     */
+    function renderAll() {
+      renderHeader();
+      const mainEl = document.getElementById('main-content');
+      if (state.viewMode === 'mountain') {
+        renderMountainView(mainEl);
+      } else if (state.viewMode === 'records') {
+        renderRecordsView(mainEl);
+      } else if (state.viewMode === 'calendar') {
+        renderCalendarView(mainEl);
+      } else {
+        renderDayDetail(mainEl);
+      }
+      renderFooter();
+    }
+
+    function initEvents() {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopActiveTimer();
+          state.viewMode = btn.dataset.tab;
+          saveState(false);
+          renderAll();
+          if (state.viewMode === 'day') {
+            scrollPillIntoView(state.selectedDay);
+          }
+        });
+      });
+
+      document.getElementById('btn-prev-day')?.addEventListener('click', () => {
+        if (state.selectedDay > 1) {
+          stopActiveTimer();
+          state.selectedDay -= 1;
+          state.viewMode = 'day';
+          saveState(false);
+          renderAll();
+          scrollPillIntoView(state.selectedDay);
+        }
+      });
+
+      document.getElementById('btn-next-day')?.addEventListener('click', () => {
+        if (state.selectedDay < 90) {
+          stopActiveTimer();
+          state.selectedDay += 1;
+          state.viewMode = 'day';
+          saveState(false);
+          renderAll();
+          scrollPillIntoView(state.selectedDay);
+        }
+      });
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-open-reset')?.addEventListener('click', () => {
+        resetModal?.classList.remove('hidden');
+      });
+
+      document.getElementById('btn-cancel-reset')?.addEventListener('click', () => {
+        resetModal?.classList.add('hidden');
+      });
+
+      document.getElementById('btn-confirm-reset')?.addEventListener('click', () => {
+        stopActiveTimer();
+        state = createInitialState();
+        saveState(false);
+        resetModal?.classList.add('hidden');
+        triggerToast('Progreso reiniciado');
+        renderAll();
+      });
+    }
+
+    // Registro seguro de ./sw.js sin romper si el archivo se abre suelto
+    try {
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    } catch (err) {
+      // Ignorado intencionadamente cuando se abre el HTML de forma local/aislada
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initEvents();
+      renderAll();
+      if (state.viewMode === 'day') {
+        scrollPillIntoView(state.selectedDay);
+      }
+    });
+  </script>
+</body>
+</html>
